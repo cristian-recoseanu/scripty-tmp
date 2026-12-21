@@ -15,7 +15,7 @@
 import { randomUUID } from 'node:crypto';
 
 import Ajv from 'ajv';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, it, vi, expect as vitestExpect, beforeEach, afterEach } from 'vitest';
 
 import { IS12_CONFIG_JSON_SCHEMA } from '../src/adapters/nmos-is12/config.js';
@@ -411,8 +411,8 @@ describe('E14.T4 — E2E vertical-slice: engine → IS-12 Notification', () => {
 // ===========================================================================
 
 describe('E14.T5 — Property-based & fuzz tests', () => {
-  it('buildSetOp / bus round-trip: origin always preserved', () => {
-    fc.assert(
+  it('buildSetOp / bus round-trip: origin always preserved', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1, maxLength: 32 }), (origin: string) => {
         const bus = new UceBus();
         const ops = collectOps(bus);
@@ -423,8 +423,8 @@ describe('E14.T5 — Property-based & fuzz tests', () => {
     );
   });
 
-  it('buildChangedOp: value round-trips through bus unchanged', () => {
-    fc.assert(
+  it('buildChangedOp: value round-trips through bus unchanged', async () => {
+    await fc.assert(
       fc.property(fc.float({ noNaN: true }), (v: number) => {
         const bus = new UceBus();
         const ops = collectOps(bus);
